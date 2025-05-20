@@ -32,7 +32,7 @@ import {
 import { LogoIcon } from "@/components/icons/logo-icon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ThemeToggleButton } from "@/app/(app)/_components/theme-toggle-button";
+import { ThemeToggleButton } from "@/app/app/_components/theme-toggle-button";
 
 const navItems = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard },
