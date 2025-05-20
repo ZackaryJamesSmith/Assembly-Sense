@@ -113,14 +113,3 @@ export default function PerformanceMonitoringPage() {
     </div>
   );
 }
-
-// Metadata needs to be exported from a server component or page file directly, not a "use client" file.
-// Let's ensure this file is treated as a server component by default by Next.js by not having "use client" at the top.
-// The client components from recharts are fine.
-// However, since this page uses recharts, it must be a client component.
-// So, the title will be set in app/(app)/layout.tsx or similar if dynamic, or we add metadata export here.
-// For simplicity here, we've made the whole page a client component.
-export const metadata = {
-    title: "Performance Monitoring | NexusFactoryAI",
-    description: "Real-time performance dashboards displaying key metrics.",
-};
