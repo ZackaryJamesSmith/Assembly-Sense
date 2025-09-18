@@ -31,54 +31,54 @@ const chartConfig = {
 
 export default function PerformanceMonitoringPage() {
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-foreground">Performance Monitoring</h1>
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold text-foreground">Performance Monitoring</h1>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Total Output</CardTitle>
-            <CardDescription>Last 30 days</CardDescription>
+            <CardTitle className="text-base">Total Output</CardTitle>
+            <CardDescription className="text-xs">Last 30 days</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-4xl font-bold text-primary">150,320 <span className="text-lg font-normal text-muted-foreground">units</span></p>
-            <p className="text-sm text-green-500">+5.2% from last month</p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-lg sm:col-span-2 md:col-span-1">
-          <CardHeader>
-            <CardTitle>Overall Efficiency</CardTitle>
-            <CardDescription>Current average</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-4xl font-bold text-primary">87.5<span className="text-lg font-normal text-muted-foreground">%</span></p>
-            <p className="text-sm text-green-500">+1.1% from last week</p>
+            <p className="text-3xl font-bold text-primary">150,320 <span className="text-base font-normal text-muted-foreground">units</span></p>
+            <p className="text-xs text-green-500">+5.2% from last month</p>
           </CardContent>
         </Card>
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Error Rate</CardTitle>
-            <CardDescription>Current average</CardDescription>
+            <CardTitle className="text-base">Overall Efficiency</CardTitle>
+            <CardDescription className="text-xs">Current average</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-4xl font-bold text-destructive">4.2<span className="text-lg font-normal text-muted-foreground">%</span></p>
-            <p className="text-sm text-red-500">+0.3% from last week</p>
+            <p className="text-3xl font-bold text-primary">87.5<span className="text-base font-normal text-muted-foreground">%</span></p>
+            <p className="text-xs text-green-500">+1.1% from last week</p>
+          </CardContent>
+        </Card>
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-base">Error Rate</CardTitle>
+            <CardDescription className="text-xs">Current average</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-destructive">4.2<span className="text-base font-normal text-muted-foreground">%</span></p>
+            <p className="text-xs text-red-500">+0.3% from last week</p>
           </CardContent>
         </Card>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Monthly Output Trend</CardTitle>
-          <CardDescription>Output units per month for the last 6 months.</CardDescription>
+          <CardTitle className="text-base">Monthly Output Trend</CardTitle>
+          <CardDescription className="text-xs">Output units per month for the last 6 months.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[300px] w-full">
+          <ChartContainer config={chartConfig} className="h-[250px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={overallPerformanceData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--foreground))" />
-                <YAxis stroke="hsl(var(--foreground))" />
+                <XAxis dataKey="month" stroke="hsl(var(--foreground))" fontSize={12} />
+                <YAxis stroke="hsl(var(--foreground))" fontSize={12} />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
                 <Bar dataKey="output" fill="var(--color-output)" radius={4} />
@@ -90,17 +90,17 @@ export default function PerformanceMonitoringPage() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Efficiency & Error Rate Over Time</CardTitle>
-          <CardDescription>Monthly trends for efficiency and error rates.</CardDescription>
+          <CardTitle className="text-base">Efficiency & Error Rate Over Time</CardTitle>
+          <CardDescription className="text-xs">Monthly trends for efficiency and error rates.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[300px] w-full">
+          <ChartContainer config={chartConfig} className="h-[250px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={overallPerformanceData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--foreground))" />
-                <YAxis yAxisId="left" stroke="var(--color-efficiency)" />
-                <YAxis yAxisId="right" orientation="right" stroke="var(--color-errorRate)" />
+                <XAxis dataKey="month" stroke="hsl(var(--foreground))" fontSize={12} />
+                <YAxis yAxisId="left" stroke="var(--color-efficiency)" fontSize={12} />
+                <YAxis yAxisId="right" orientation="right" stroke="var(--color-errorRate)" fontSize={12} />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
                 <Line yAxisId="left" type="monotone" dataKey="efficiency" stroke="var(--color-efficiency)" strokeWidth={2} dot={{ fill: "var(--color-efficiency)" }} activeDot={{ r: 6 }} name="Efficiency (%)" />
