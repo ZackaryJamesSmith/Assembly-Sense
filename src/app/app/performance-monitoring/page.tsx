@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, LineChart, Line, ResponsiveContainer } from 'recharts';
 import type { ChartConfig } from "@/components/ui/chart"
 
 const overallPerformanceData = [
@@ -31,10 +31,10 @@ const chartConfig = {
 
 export default function PerformanceMonitoringPage() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-foreground">Performance Monitoring</h1>
+    <div className="space-y-6">
+      <h1 className="text-3xl font-bold text-foreground">Performance Monitoring</h1>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="text-base">Total Output</CardTitle>
@@ -42,7 +42,7 @@ export default function PerformanceMonitoringPage() {
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold text-primary">150,320 <span className="text-base font-normal text-muted-foreground">units</span></p>
-            <p className="text-xs text-green-500">+5.2% from last month</p>
+            <p className="text-xs text-green-500 mt-1">+5.2% from last month</p>
           </CardContent>
         </Card>
         <Card className="shadow-lg">
@@ -52,7 +52,7 @@ export default function PerformanceMonitoringPage() {
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold text-primary">87.5<span className="text-base font-normal text-muted-foreground">%</span></p>
-            <p className="text-xs text-green-500">+1.1% from last week</p>
+            <p className="text-xs text-green-500 mt-1">+1.1% from last week</p>
           </CardContent>
         </Card>
         <Card className="shadow-lg">
@@ -62,18 +62,18 @@ export default function PerformanceMonitoringPage() {
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold text-destructive">4.2<span className="text-base font-normal text-muted-foreground">%</span></p>
-            <p className="text-xs text-red-500">+0.3% from last week</p>
+            <p className="text-xs text-red-500 mt-1">+0.3% from last week</p>
           </CardContent>
         </Card>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-base">Monthly Output Trend</CardTitle>
-          <CardDescription className="text-xs">Output units per month for the last 6 months.</CardDescription>
+          <CardTitle>Monthly Output Trend</CardTitle>
+          <CardDescription>Output units per month for the last 6 months.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[250px] w-full">
+          <ChartContainer config={chartConfig} className="aspect-video w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={overallPerformanceData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -90,11 +90,11 @@ export default function PerformanceMonitoringPage() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-base">Efficiency & Error Rate Over Time</CardTitle>
-          <CardDescription className="text-xs">Monthly trends for efficiency and error rates.</CardDescription>
+          <CardTitle>Efficiency & Error Rate Over Time</CardTitle>
+          <CardDescription>Monthly trends for efficiency and error rates.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[250px] w-full">
+          <ChartContainer config={chartConfig} className="aspect-video w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={overallPerformanceData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
