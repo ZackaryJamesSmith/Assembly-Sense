@@ -34,7 +34,7 @@ export default function PerformanceMonitoringPage() {
     <div className="space-y-8">
       <h1 className="text-3xl font-bold text-foreground">Performance Monitoring</h1>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle>Total Output</CardTitle>
@@ -45,7 +45,7 @@ export default function PerformanceMonitoringPage() {
             <p className="text-sm text-green-500">+5.2% from last month</p>
           </CardContent>
         </Card>
-        <Card className="shadow-lg">
+        <Card className="shadow-lg sm:col-span-2 md:col-span-1">
           <CardHeader>
             <CardTitle>Overall Efficiency</CardTitle>
             <CardDescription>Current average</CardDescription>
